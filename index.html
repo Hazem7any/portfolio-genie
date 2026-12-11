@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio Genie helps creators build beautiful portfolios with live preview, AI-assisted content, and customizable themes." />
+    <title>PortfolioGenie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <style>
+      /* Visible HTML before JS starts: avoids an empty white shell on slow devices. */
+      html,body{min-height:100%;margin:0}
+      body{background:#f7f8ff;color:#141a39;font-family:Inter,Arial,sans-serif}
+      html[data-theme="dark"] body{background:#090d21;color:#f2f2ff}
+      #pg-startup{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
+      #pg-startup__mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#7051f1,#268ed8);color:white;font-size:25px;box-shadow:0 9px 30px #6556de44}
+      #pg-startup__title{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-1px}
+      #pg-startup__caption{font-size:14px;opacity:.7}
+      html.pg-startup-intro #pg-startup{background:radial-gradient(ellipse at 0% 0%,#3e2587,transparent 62%),radial-gradient(ellipse at 100% 100%,#14518c,transparent 60%),#08091b;color:#fff}
+      html.pg-startup-intro #pg-startup__mark{width:84px;height:84px;font-size:45px;border-radius:30px}
+      html.pg-startup-intro #pg-startup__title{font-size:clamp(46px,8vw,112px);letter-spacing:-.055em}
+    </style>
+    <script>
+      (function () {
+        var theme = "light";
+        try { theme = localStorage.getItem("theme") || "light"; } catch (_) {}
+        if (!theme) {
+          theme = "light";
+        }
+        var lang = "en";
+        try { lang = localStorage.getItem("lang") || "en"; } catch (_) {}
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("lang", lang);
+        root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        try { if (location.pathname === "/" && !location.hash && sessionStorage.getItem("pg-intro-seen") !== "1") root.classList.add("pg-startup-intro"); } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div id="pg-startup" role="status" aria-live="polite">
+        <div id="pg-startup__mark" aria-hidden="true">✦</div>
+        <div id="pg-startup__title">PortfolioGenie</div>
+        <div id="pg-startup__caption">Creating a space for your work</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

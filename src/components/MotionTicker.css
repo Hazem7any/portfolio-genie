@@ -1,0 +1,15 @@
+/* Seamless, measured ticker. Each of the two equal cycles exceeds viewport width. */
+.pg-ticker{--ticker-height:48px;position:relative;z-index:9;isolation:isolate;overflow:hidden;height:var(--ticker-height);min-height:var(--ticker-height);display:flex;align-items:center;background:linear-gradient(100deg,#211448,#3c267e 40%,#285bbf 76%,#087eaf);border:0;border-top:1px solid rgba(188,163,252,.23);color:#fff;direction:ltr}
+.pg-ticker__shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.11) 48%,transparent 70%);background-size:220% 100%;animation:pgTickerSweep 11s ease-in-out infinite;z-index:1}
+.pg-ticker__track{display:flex;align-items:center;width:max-content;flex:none;animation:pgTickerMove 48s linear infinite;will-change:transform}
+.pg-ticker__cycle,.pg-ticker__set,.pg-ticker__measure{display:flex;align-items:center;flex:none}
+.pg-ticker__set{gap:19px;padding-right:19px}
+.pg-ticker__measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;gap:19px;padding-right:19px;width:max-content}
+.pg-ticker__item{display:inline-flex;align-items:center;gap:19px;white-space:nowrap;font-size:clamp(10px,.9vw,12px);font-weight:800;letter-spacing:.15em;line-height:1}
+.pg-ticker__item b{font-size:10px;font-weight:600;color:#d4bcff;text-shadow:0 0 13px rgba(195,164,255,.85);animation:pgTickerSpark 3s ease-in-out infinite alternate}
+[data-theme="light"] .pg-ticker{background:linear-gradient(110deg,#744bd9,#506fe8,#138dbc);color:#fff}
+@keyframes pgTickerMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes pgTickerSweep{from{background-position:200% 0}to{background-position:-100% 0}}
+@keyframes pgTickerSpark{to{opacity:.44;transform:scale(.82)}}
+@media(max-width:650px){.pg-ticker{--ticker-height:40px}.pg-ticker__set,.pg-ticker__measure,.pg-ticker__item{gap:14px}.pg-ticker__item{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pg-ticker__track,.pg-ticker__shine,.pg-ticker__item b{animation:none!important}}

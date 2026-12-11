@@ -1,0 +1,152 @@
+
+> portfolio-genie@0.1.0 test
+> node --experimental-transform-types --disable-warning=ExperimentalWarning --test tests/ai-client.test.mjs tests/gemini-server.test.mjs tests/prompts.test.mjs tests/skills.test.mjs
+
+TAP version 13
+# Subtest: description improvement posts project facts and accepts verified AI result
+ok 1 - description improvement posts project facts and accepts verified AI result
+  ---
+  duration_ms: 1.518409
+  type: 'test'
+  ...
+# Subtest: about-me prompt sends the actual project list
+ok 2 - about-me prompt sends the actual project list
+  ---
+  duration_ms: 0.974195
+  type: 'test'
+  ...
+# Subtest: the client refuses fake or empty AI answers
+ok 3 - the client refuses fake or empty AI answers
+  ---
+  duration_ms: 0.861495
+  type: 'test'
+  ...
+# Subtest: connection failures are diagnosed as offline
+ok 4 - connection failures are diagnosed as offline
+  ---
+  duration_ms: 0.329829
+  type: 'test'
+  ...
+# Subtest: client maps upstream provider errors to actionable reasons
+ok 5 - client maps upstream provider errors to actionable reasons
+  ---
+  duration_ms: 4.461865
+  type: 'test'
+  ...
+# Subtest: skills suggestion accepts only supported structured items
+ok 6 - skills suggestion accepts only supported structured items
+  ---
+  duration_ms: 0.504694
+  type: 'test'
+  ...
+# Subtest: skills suggestion rejects empty or unverified responses
+ok 7 - skills suggestion rejects empty or unverified responses
+  ---
+  duration_ms: 0.77906
+  type: 'test'
+  ...
+# Subtest: never calls Gemini when no secret key is present
+ok 8 - never calls Gemini when no secret key is present
+  ---
+  duration_ms: 1.787366
+  type: 'test'
+  ...
+# Subtest: rejects unsafe model identifiers before a network request
+ok 9 - rejects unsafe model identifiers before a network request
+  ---
+  duration_ms: 0.437883
+  type: 'test'
+  ...
+# Subtest: Gemini API request keeps secret on the server and parses candidate response
+ok 10 - Gemini API request keeps secret on the server and parses candidate response
+  ---
+  duration_ms: 1.491248
+  type: 'test'
+  ...
+# Subtest: Gemini error codes are converted into consistent server errors
+ok 11 - Gemini error codes are converted into consistent server errors
+  ---
+  duration_ms: 0.95816
+  type: 'test'
+  ...
+# Subtest: empty Gemini candidates do not masquerade as a successful AI reply
+ok 12 - empty Gemini candidates do not masquerade as a successful AI reply
+  ---
+  duration_ms: 0.677195
+  type: 'test'
+  ...
+# Subtest: Gemini timeout returns a controlled error code
+ok 13 - Gemini timeout returns a controlled error code
+  ---
+  duration_ms: 0.58744
+  type: 'test'
+  ...
+# Subtest: project improvement prompt keeps provided facts
+ok 14 - project improvement prompt keeps provided facts
+  ---
+  duration_ms: 1.500401
+  type: 'test'
+  ...
+# Subtest: Arabic output instructions request Arabic
+ok 15 - Arabic output instructions request Arabic
+  ---
+  duration_ms: 0.312053
+  type: 'test'
+  ...
+# Subtest: about prompt includes the portfolio owner work and projects
+ok 16 - about prompt includes the portfolio owner work and projects
+  ---
+  duration_ms: 0.335688
+  type: 'test'
+  ...
+# Subtest: skills prompt includes career field and excludes existing skills
+ok 17 - skills prompt includes career field and excludes existing skills
+  ---
+  duration_ms: 0.304591
+  type: 'test'
+  ...
+# Subtest: career category options reflect the selected profession
+ok 18 - career category options reflect the selected profession
+  ---
+  duration_ms: 1.725071
+  type: 'test'
+  ...
+# Subtest: manual skill categories are included once
+ok 19 - manual skill categories are included once
+  ---
+  duration_ms: 0.162196
+  type: 'test'
+  ...
+# Subtest: unknown professions use neutral categories rather than web-only categories
+ok 20 - unknown professions use neutral categories rather than web-only categories
+  ---
+  duration_ms: 0.214815
+  type: 'test'
+  ...
+# Subtest: AI category suggestions map to the user field
+ok 21 - AI category suggestions map to the user field
+  ---
+  duration_ms: 0.216788
+  type: 'test'
+  ...
+# Subtest: skill categories are normalized before display and storing
+ok 22 - skill categories are normalized before display and storing
+  ---
+  duration_ms: 0.315037
+  type: 'test'
+  ...
+# Subtest: career selection contains multiple non-developer professions
+ok 23 - career selection contains multiple non-developer professions
+  ---
+  duration_ms: 0.309168
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.185509

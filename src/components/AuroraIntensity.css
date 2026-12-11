@@ -1,0 +1,186 @@
+/* Aurora Intensity V5 — homepage atmosphere and high-contrast light theme.
+   Isolated to the marketing page sections. Builder and splash remain unchanged. */
+
+/* Full-bleed continuously moving ribbons, sparks and depth rings. */
+.sphere-hero {
+  background:
+    radial-gradient(ellipse 68% 65% at 18% 26%,rgba(115,57,239,.17),transparent 75%),
+    radial-gradient(ellipse 65% 64% at 84% 75%,rgba(0,167,252,.18),transparent 74%),
+    radial-gradient(ellipse 40% 43% at 55% 40%,rgba(169,89,241,.12),transparent 75%),
+    var(--bg);
+}
+.sphere-hero__glow--1 {background:radial-gradient(circle,rgba(142,71,255,.58) 0%,rgba(129,66,255,.24) 39%,transparent 72%);filter:none;animation-duration:9s}
+.sphere-hero__glow--2 {background:radial-gradient(circle,rgba(19,181,250,.54) 0%,rgba(39,111,243,.24) 43%,transparent 73%);filter:none;animation-duration:11s}
+.sphere-hero__glow--3 {background:radial-gradient(circle,rgba(241,81,219,.38),rgba(140,76,243,.18) 42%,transparent 72%);filter:none;animation-duration:8s}
+.sphere-hero__aura {opacity:.75;filter:blur(54px);animation-duration:10s}
+.sphere-hero__aura--violet{background:radial-gradient(circle,rgba(175,78,255,.8),transparent 69%)}
+.sphere-hero__aura--cyan{background:radial-gradient(circle,rgba(22,188,252,.75),transparent 69%)}
+.sphere-hero__beam {height:13%;filter:blur(15px);background:linear-gradient(90deg,transparent,rgba(161,105,255,.29),rgba(78,144,255,.17),transparent);animation-duration:8s}
+.sphere-hero__beam--two{background:linear-gradient(90deg,transparent,rgba(22,188,246,.3),rgba(113,87,255,.15),transparent);animation-duration:10s}
+.sphere-hero__canvas{opacity:1}
+.sphere-hero__title-accent{filter:drop-shadow(0 0 24px rgba(134,91,255,.42)) drop-shadow(0 0 45px rgba(35,176,252,.13))}
+.sphere-hero__badge{box-shadow:0 0 30px rgba(153,105,255,.16),inset 0 0 20px rgba(146,108,255,.09)}
+.sphere-showcase__aura{background:radial-gradient(ellipse,rgba(150,77,255,.72),rgba(39,162,255,.35) 48%,transparent 79%);filter:blur(30px);animation-duration:4s}
+.sphere-preview--active{box-shadow:0 25px 65px rgba(15,9,56,.37),0 0 70px rgba(144,79,255,.45),0 0 110px rgba(38,171,243,.18)}
+.sphere-showcase::before{content:"";position:absolute;inset:3% 18% 2%;border-radius:50%;border:1px solid rgba(155,112,255,.27);transform:rotateX(65deg) rotate(-20deg);pointer-events:none;animation:pg-orbit-pulse 7s ease-in-out infinite alternate}
+.sphere-showcase::after{content:"";position:absolute;left:13%;right:13%;bottom:6%;height:20px;border-radius:50%;background:rgba(142,77,252,.23);filter:blur(20px);pointer-events:none;animation:pg-float-shadow 5s ease-in-out infinite}
+.sphere-hero__light-stage{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;contain:layout style;}
+.sphere-hero__light-stage-orbit{position:absolute;left:50%;top:54%;width:min(84vw,1060px);height:min(54vw,610px);border:1px solid rgba(150,106,255,.20);border-radius:50%;transform:translate(-50%,-50%) rotate(-21deg);animation:pg-light-orbit 35s linear infinite}
+.sphere-hero__light-stage-orbit::before{content:"";position:absolute;top:18%;left:7%;width:8px;height:8px;background:#cba5ff;border-radius:50%;box-shadow:0 0 14px 5px rgba(181,133,255,.52),0 0 38px 14px rgba(123,67,255,.18)}
+.sphere-hero__light-stage-orbit--b{width:min(98vw,1350px);height:min(70vw,820px);border-color:rgba(61,192,255,.17);animation-direction:reverse;animation-duration:49s;transform:translate(-50%,-50%) rotate(19deg)}
+.sphere-hero__light-stage-orbit--b::before{background:#73e7ff;box-shadow:0 0 13px 5px rgba(45,194,255,.52),0 0 40px 12px rgba(33,173,249,.22)}
+.sphere-hero__light-ribbon{position:absolute;width:75%;height:2px;left:-24%;top:28%;transform:rotate(-20deg);background:linear-gradient(90deg,transparent,rgba(155,103,255,.07),rgba(184,143,255,.7),rgba(73,189,255,.36),transparent);filter:drop-shadow(0 0 12px rgba(158,103,255,.85));animation:pg-ribbon-slide 11s ease-in-out infinite}
+.sphere-hero__light-ribbon--b{top:67%;left:42%;transform:rotate(17deg);background:linear-gradient(90deg,transparent,rgba(75,190,255,.18),rgba(77,218,255,.7),transparent);animation-delay:-4s;animation-duration:13s}
+.sphere-hero__light-ribbon--c{top:48%;left:11%;width:60%;transform:rotate(-35deg);opacity:.65;animation-delay:-7s;animation-duration:16s}
+.sphere-hero__light-spark{position:absolute;left:var(--spark-left);top:var(--spark-top);width:5px;height:5px;border-radius:50%;background:#c9a4ff;box-shadow:0 0 10px 3px rgba(157,109,255,.6),0 0 24px rgba(110,92,254,.5);animation:pg-spark-drift var(--spark-duration) ease-in-out var(--spark-delay) infinite alternate;opacity:.6}
+.sphere-hero__light-spark:nth-of-type(3n){background:#7ce5ff;box-shadow:0 0 12px 3px rgba(44,191,248,.64)}
+.sphere-hero__light-spark:nth-of-type(4n){background:#ffaeec;box-shadow:0 0 12px 3px rgba(242,100,205,.55)}
+@keyframes pg-light-orbit{to{transform:translate(-50%,-50%) rotate(339deg)}}
+@keyframes pg-ribbon-slide{0%,100%{opacity:.1;translate:-15% -20px;scale:.85}45%,65%{opacity:1;translate:40% 20px;scale:1.1}}
+@keyframes pg-spark-drift{0%{transform:translate3d(-15px,20px,0) scale(.55);opacity:.22}55%{opacity:1}100%{transform:translate3d(40px,-35px,0) scale(1.65);opacity:.75}}
+@keyframes pg-orbit-pulse{to{transform:rotateX(65deg) rotate(9deg) scale(1.1);opacity:.32}}
+@keyframes pg-float-shadow{50%{opacity:.36;transform:scale(.75)}}
+
+/* Light theme is NOT a white wash: individual scenes have distinct atmosphere. */
+[data-theme="light"] .sphere-hero{
+  background:radial-gradient(ellipse 62% 80% at -4% 20%,rgba(159,95,255,.31),transparent 78%),
+    radial-gradient(ellipse 64% 82% at 106% 66%,rgba(34,177,248,.29),transparent 77%),
+    radial-gradient(ellipse 50% 60% at 51% 76%,rgba(215,136,255,.20),transparent 80%),
+    linear-gradient(140deg,#f8f3ff 0%,#eff1ff 43%,#eaf7ff 100%);
+}
+[data-theme="light"] .sphere-hero__glow--1{background:radial-gradient(circle,rgba(148,82,255,.59),rgba(160,100,255,.2) 45%,transparent 73%)}
+[data-theme="light"] .sphere-hero__glow--2{background:radial-gradient(circle,rgba(36,174,244,.51),rgba(56,154,246,.18) 46%,transparent 73%)}
+[data-theme="light"] .sphere-hero__glow--3{background:radial-gradient(circle,rgba(227,104,229,.39),transparent 73%)}
+[data-theme="light"] .sphere-hero__aura{opacity:.57;mix-blend-mode:normal;filter:blur(49px)}
+[data-theme="light"] .sphere-hero__light-stage-orbit{border-color:rgba(108,71,226,.25)}
+[data-theme="light"] .sphere-hero__light-stage-orbit--b{border-color:rgba(36,142,220,.25)}
+[data-theme="light"] .sphere-hero__light-ribbon{filter:drop-shadow(0 0 11px rgba(124,74,238,.56))}
+[data-theme="light"] .sphere-hero__light-spark{background:#7755ec;box-shadow:0 0 13px 3px rgba(128,76,237,.46)}
+[data-theme="light"] .sphere-hero__light-spark:nth-of-type(3n){background:#10a5df;box-shadow:0 0 13px 3px rgba(8,165,221,.46)}
+[data-theme="light"] .sphere-preview--active{box-shadow:0 23px 62px rgba(66,45,133,.26),0 0 70px rgba(145,91,255,.36)}
+[data-theme="light"] .sphere-showcase__aura{background:radial-gradient(ellipse,rgba(158,100,255,.55),rgba(42,168,250,.30) 45%,transparent 80%)}
+
+/* Separating the sections visually using colored ambient light and scene edges. */
+[data-theme="light"] .pf-section{
+  background:radial-gradient(ellipse 60% 65% at 2% 14%,rgba(161,126,253,.25),transparent 72%),
+    radial-gradient(ellipse 45% 65% at 98% 84%,rgba(78,188,248,.23),transparent 73%),
+    linear-gradient(160deg,#f6f0ff,#eeefff 53%,#edf8ff)!important;
+  border-top:1px solid rgba(117,77,216,.17);
+  border-bottom:1px solid rgba(97,154,229,.19);
+}
+[data-theme="light"] .pf-atmosphere span{opacity:.62;filter:blur(50px)}
+[data-theme="light"] .pf-panel{border-color:rgba(130,103,218,.27);box-shadow:0 20px 65px rgba(101,76,174,.15),0 0 40px rgba(128,101,238,.06)}
+[data-theme="light"] .pf-panel--ai{background:linear-gradient(147deg,#eee3ff,#e3e7ff 84%)}
+[data-theme="light"] .pf-panel--preview{background:linear-gradient(152deg,#e0f6ff,#e4eaff 87%)}
+[data-theme="light"] .pf-panel--templates{background:linear-gradient(147deg,#ebefff,#f6e4ff)}
+[data-theme="light"] .pf-panel--export{background:linear-gradient(155deg,#dff4ff,#eee4ff)}
+[data-theme="light"] .ps-section{
+  background:radial-gradient(ellipse 51% 63% at 88% 18%,rgba(61,180,255,.26),transparent 76%),
+    radial-gradient(ellipse 58% 73% at 2% 82%,rgba(181,110,255,.20),transparent 76%),
+    linear-gradient(155deg,#eaf5ff,#f2ecff 48%,#faf1ff)!important;
+  border-block:1px solid rgba(111,99,204,.13);
+}
+[data-theme="light"] .ps-glow{opacity:.85;filter:blur(53px)}
+[data-theme="light"] .ps-step-card{border-color:rgba(120,99,214,.28);background:rgba(255,255,255,.75);box-shadow:0 17px 54px rgba(80,78,175,.14)}
+[data-theme="light"] .pg-tm-section{
+  background:radial-gradient(ellipse 48% 72% at 3% 30%,rgba(140,81,244,.29),transparent 73%),
+    radial-gradient(ellipse 50% 68% at 96% 68%,rgba(74,183,249,.18),transparent 75%),
+    linear-gradient(155deg,#eee9ff,#f8f3ff 57%,#e7f5ff)!important;
+  border-block:1px solid rgba(129,100,220,.16);
+}
+[data-theme="light"] .pg-tm-glow-a{background:rgba(151,91,248,.36)}
+[data-theme="light"] .pg-tm-glow-b{background:rgba(66,169,246,.29)}
+[data-theme="light"] .pg-tm-glow-c{background:rgba(234,109,206,.22)}
+[data-theme="light"] .pg-tm-visual{border-color:rgba(118,84,207,.3);box-shadow:0 20px 55px rgba(108,78,188,.15)}
+[data-theme="light"] .pga-section{
+  background:radial-gradient(ellipse 53% 72% at 97% 12%,rgba(73,184,250,.28),transparent 76%),
+    radial-gradient(ellipse 57% 80% at -3% 89%,rgba(185,89,246,.25),transparent 76%),
+    linear-gradient(150deg,#edf6ff,#f3eaff 53%,#f9eeff)!important;
+  border-block:1px solid rgba(104,122,216,.15);
+}
+[data-theme="light"] .pga-aurora{opacity:.88;filter:blur(48px)}
+[data-theme="light"] .pga-window{box-shadow:0 22px 70px rgba(75,62,162,.18)}
+[data-theme="light"] .pg-final-section{
+  background:radial-gradient(ellipse 55% 60% at 8% 34%,rgba(181,99,247,.25),transparent 75%),
+    radial-gradient(ellipse 58% 66% at 94% 80%,rgba(70,185,246,.27),transparent 74%),
+    linear-gradient(155deg,#f5edff,#eaf5ff)!important;
+  border-top:1px solid rgba(126,93,226,.16);
+}
+[data-theme="light"] .pg-final-card{box-shadow:0 24px 70px rgba(78,53,166,.25),0 0 0 1px rgba(136,110,255,.25)}
+[data-theme="light"] .genie-footer{
+  background:radial-gradient(ellipse 65% 85% at 5% 15%,rgba(179,131,255,.17),transparent 75%),
+    radial-gradient(ellipse 70% 70% at 95% 80%,rgba(83,178,240,.16),transparent 75%),
+    linear-gradient(155deg,#f5f2ff,#ecf6ff)!important;
+}
+[data-theme="light"] .genie-footer__aura{opacity:.95;filter:blur(54px)}
+
+/* Dark mode: deeper aurora contrast without replacing the approved identity. */
+[data-theme="dark"] .pf-section{background:radial-gradient(ellipse 57% 66% at 4% 17%,rgba(104,51,205,.18),transparent 77%),radial-gradient(ellipse 56% 68% at 98% 83%,rgba(15,143,209,.15),transparent 76%),linear-gradient(180deg,#0a0b21,#11102b 55%,#080d1d)!important}
+[data-theme="dark"] .ps-section{background:radial-gradient(ellipse 65% 60% at 90% 12%,rgba(17,155,221,.13),transparent 75%),linear-gradient(155deg,#090e23,#14102f 55%,#090f26)!important}
+[data-theme="dark"] .pg-tm-section{background:radial-gradient(ellipse 65% 60% at 8% 30%,rgba(115,55,234,.17),transparent 77%),linear-gradient(160deg,#0c0921,#0e1630)!important}
+[data-theme="dark"] .pga-section{background:radial-gradient(ellipse 61% 65% at 95% 35%,rgba(27,160,242,.15),transparent 77%),linear-gradient(155deg,#0b1026,#141029)!important}
+[data-theme="dark"] .pf-atmosphere span{opacity:.32}
+[data-theme="dark"] .pg-tm-glow{filter:blur(52px)}
+[data-theme="dark"] .pga-aurora{opacity:.78;filter:blur(53px)}
+
+/* Continual glints and richer depth; these remain decorative, not obstructive. */
+.pf-panel::after,.ps-step-card::after,.pg-tm-visual::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(114deg,transparent 34%,rgba(255,255,255,.17) 48%,rgba(164,126,255,.12) 51%,transparent 64%);
+  background-size:250% 100%;background-position:180% 0;
+  animation:pg-surface-shine 10s linear infinite;
+}
+.pf-panel:nth-child(2n)::after,.ps-step:nth-child(2n) .ps-step-card::after{animation-delay:-5s}
+@keyframes pg-surface-shine{0%,32%{background-position:180% 0}68%,100%{background-position:-140% 0}}
+.pf-panel:hover,.ps-step-card:hover,.pg-tm-visual:hover{box-shadow:0 24px 72px rgba(127,91,244,.22),0 0 42px rgba(67,181,255,.12)}
+
+@media(max-width:700px){
+  .sphere-hero__light-stage-orbit{width:130vw;height:84vw}
+  .sphere-hero__light-stage-orbit--b{width:154vw;height:110vw}
+  .sphere-hero__light-ribbon{width:100%}
+  .sphere-hero__glow--1,.sphere-hero__glow--2{filter:blur(50px)}
+  .sphere-hero__aura{filter:blur(43px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sphere-hero__light-stage-orbit,.sphere-hero__light-ribbon,.sphere-hero__light-spark,
+  .sphere-showcase::before,.sphere-showcase::after,.pf-panel::after,.ps-step-card::after,.pg-tm-visual::after{
+    animation:none!important;
+  }
+}
+
+
+
+/* V8 — soft cinematic waves with zero line geometry. */
+.sphere-hero__orbit,.sphere-hero__beam,.sphere-hero__light-stage-orbit,.sphere-hero__light-ribbon,.sphere-showcase::before{display:none!important}
+.sphere-hero__grid{opacity:.2;mask-image:radial-gradient(ellipse 52% 53% at 50% 48%,black,transparent)}
+.sphere-hero__light-stage{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;isolation:isolate}
+.sphere-hero__light-stage::before,.sphere-hero__light-stage::after{content:none!important}
+.sphere-hero__soft-wave{position:absolute;display:block;pointer-events:none;will-change:transform,opacity;mix-blend-mode:screen;filter:blur(57px);opacity:.72;border-radius:45%}
+.sphere-hero__soft-wave--left{width:67%;height:54%;top:3%;left:-38%;background:radial-gradient(ellipse at 48% 49%,rgba(164,87,255,.26) 0%,rgba(150,82,248,.12) 45%,transparent 77%);animation:pg-softwave-x 17s ease-in-out infinite alternate}
+.sphere-hero__soft-wave--right{width:65%;height:54%;bottom:-18%;right:-35%;background:radial-gradient(ellipse at 50% 50%,rgba(37,175,255,.23) 0%,rgba(62,139,252,.12) 43%,transparent 76%);animation:pg-softwave-x 19s ease-in-out infinite alternate-reverse}
+.sphere-hero__soft-wave--vertical{width:43%;height:71%;top:-51%;left:36%;background:radial-gradient(ellipse,rgba(189,102,255,.2) 0%,rgba(70,169,255,.1) 38%,transparent 74%);animation:pg-softwave-y 16s ease-in-out infinite alternate}
+.sphere-hero__light-spark{display:none!important}
+.sphere-hero__content{z-index:5}
+.sphere-hero__title,.sphere-hero__sub,.sphere-hero__ctas{position:relative;z-index:6}
+.sphere-showcase__aura{filter:blur(46px);opacity:.72}
+.sphere-showcase::after{border:0;opacity:.48}
+@keyframes pg-softwave-x{from{transform:translate3d(-4%,-8%,0) scale(.85);opacity:.45}to{transform:translate3d(70%,16%,0) scale(1.17);opacity:.92}}
+@keyframes pg-softwave-y{from{transform:translate3d(-10%,-15%,0) scale(.86);opacity:.44}to{transform:translate3d(16%,100%,0) scale(1.12);opacity:.88}}
+[data-theme="light"] .sphere-hero__soft-wave{mix-blend-mode:multiply;filter:blur(64px);opacity:.5}
+[data-theme="light"] .sphere-hero__soft-wave--left{background:radial-gradient(ellipse,rgba(172,112,248,.2),transparent 76%)}
+[data-theme="light"] .sphere-hero__soft-wave--right{background:radial-gradient(ellipse,rgba(77,187,250,.19),transparent 76%)}
+[data-theme="light"] .sphere-hero__soft-wave--vertical{background:radial-gradient(ellipse,rgba(169,105,240,.16),transparent 75%)}
+/* Make the first view the exact combined height of hero + ticker. */
+.pg-first-fold{position:relative;height:100vh;height:100svh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.pg-first-fold>.sphere-hero{height:calc(100% - 48px)!important;min-height:0!important;flex:1 1 auto;max-height:calc(100% - 48px);padding-bottom:3px!important}
+.pg-first-fold>.pg-ticker{flex:0 0 48px}
+.pg-first-fold .sphere-hero__content{min-height:0;gap:clamp(3px,1vh,11px)!important}
+.pg-first-fold .sphere-hero__scroll{bottom:5px}
+@media(max-width:650px){.pg-first-fold>.sphere-hero{height:calc(100% - 40px)!important;max-height:calc(100% - 40px)}.pg-first-fold>.pg-ticker{flex-basis:40px}.pg-first-fold .sphere-hero__content{gap:clamp(2px,.7vh,7px)!important}}
+@media(max-height:650px){.pg-first-fold .sphere-hero__content{gap:2px!important}.pg-first-fold .sphere-hero__sub{font-size:10px}.pg-first-fold .sphere-hero__badge{display:none}.pg-first-fold .sphere-showcase{height:clamp(94px,26svh,150px);min-height:90px}}
+@media(prefers-reduced-motion:reduce){.sphere-hero__soft-wave{animation:none!important}}
+
+/* Feathered radial gradients already provide the glow; avoid giant filtered textures. */
+.sphere-hero__glow, .sphere-hero__aura, .sphere-hero__soft-wave,
+.sphere-showcase__aura { filter:none !important; }
+.sphere-hero__soft-wave { will-change:auto; mix-blend-mode:normal; }

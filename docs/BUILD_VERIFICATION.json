@@ -1,0 +1,20 @@
+{
+  "bundle": "PortfolioGenie_DEPI_Finalization_V45",
+  "source_baseline": "V43 + V44 scrollbar source",
+  "generated_on": "2026-11-23",
+  "verified_tests": {
+    "command": "npm test (Node v22.16.0)",
+    "passing": 41,
+    "failing": 0
+  },
+  "unverified": [
+    "V45 clean TypeScript/Vite build because dependencies could not be installed here",
+    "npm audit current dependency vulnerability state",
+    "Lighthouse improvements after V45",
+    "real Gemini key operation",
+    "deployed V45 API response",
+    "browser e2e and user acceptance",
+    "academic approval of Docker exclusion",
+    "full source code style inference"
+  ]
+}
