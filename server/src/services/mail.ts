@@ -1,3 +1,5 @@
+import { EmailEvent } from "../models/emailEvent.js";
+import { connectDB as connectMailLogDB } from "../db.js";
 
 import nodemailer from "nodemailer";
 
@@ -13,7 +15,7 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-export async function sendAccountEmail(
+async function sendAccountEmailInternal(
   email: string,
   token: string,
   purpose: MailPurpose,
@@ -132,4 +134,13 @@ export async function sendAccountEmail(
   }
 
   return info;
+}
+
+async function logMailOutcome(purpose:unknown,outcome:"completed"|"failed"){
+ if(purpose!=="verify"&&purpose!=="reset")return;
+ try{await connectMailLogDB();await EmailEvent.create({purpose,outcome,expiresAt:new Date(Date.now()+30*86400000)});}catch{console.error("Email event logging failed");}
+}
+export async function sendAccountEmail(...args:Parameters<typeof sendAccountEmailInternal>){
+ try{const result=await sendAccountEmailInternal(...args);void logMailOutcome(args[2],(result as unknown)===false?"failed":"completed");return result;}
+ catch(error){void logMailOutcome(args[2],"failed");throw error;}
 }

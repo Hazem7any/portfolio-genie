@@ -42,6 +42,7 @@ export default function AboutStep({ data, labels, error, lang, onChange, onExper
         <textarea rows={8} value={data.about} onChange={(e) => onChange(e.target.value)} />
       </Field>
       </div>
+      <div className="pg-about-ai">
       <div className="full" style={{ marginTop: 12 }}>
         <Field label={lang === "ar" ? "أسلوبك في كتابة الكود (اختياري)" : "Your coding style (optional)"}
           hint={lang === "ar" ? "اكتبي وصفًا حقيقيًا لأسلوبك مثل إعادة استخدام المكونات أو الاختبارات. ويمكنك إضافة عينة كود أدناه لتحليلها" : "Describe real habits, e.g. reusable components or tests. You may also provide a code sample below."}>
@@ -72,6 +73,7 @@ export default function AboutStep({ data, labels, error, lang, onChange, onExper
           </button>
         </div>
       </div>}
+      </div>
       <div className="pg-experience-builder" data-preview-section="pv-experience">
         <div className="pg-experience-builder__head"><strong>{lang === "ar" ? "الخبرات اختيارية" : "Experience (optional)"}</strong><button type="button" className="btn btn-line" onClick={onExperienceAdd}>+ {lang === "ar" ? "أضف خبرة" : "Add experience"}</button></div>
         {(data.experienceItems || []).map((item, i) => <div className="pg-experience-builder__card" key={item.id}>

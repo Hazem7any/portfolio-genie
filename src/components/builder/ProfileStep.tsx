@@ -121,7 +121,7 @@ export default function ProfileStep({ profile, projects, labels, errors, onChang
         </div>
         {heroError && <p role="alert" className="form-error">{heroError}</p>}
         {heroIdea && <div className="pg-hero-ai__result" aria-live="polite">
-          <strong>{ar ? "اقتراح Gemini" : "Gemini suggestions"}</strong>
+          <strong>{ar ? "اقتراحات ذكية" : "AI suggestions"}</strong>
           <div><span>{ar ? "العنوان المقترح" : "Suggested headline"}</span><p>{heroIdea.headline}</p><button type="button" onClick={()=>onChange("headline",heroIdea.headline)}>{ar ? "استخدم العنوان" : "Use headline"}</button></div>
           <div><span>{ar ? "الوصف المقترح" : "Suggested description"}</span><p>{heroIdea.intro}</p><button type="button" onClick={()=>onChange("intro",heroIdea.intro)}>{ar ? "استخدم الوصف" : "Use description"}</button></div>
           <button type="button" className="pg-hero-ai__apply" onClick={()=>{onChange("headline",heroIdea.headline);onChange("intro",heroIdea.intro);}}>{ar ? "استخدم الاقتراحين" : "Use both suggestions"}</button>

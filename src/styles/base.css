@@ -277,3 +277,79 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,
 .pg-intro-active #root > :not(.genie-splash) *::before, .pg-intro-active #root > :not(.genie-splash) *::after {
   animation-play-state: paused !important;
 }
+
+
+/* PG field polish — native controls and browser autofill */
+:root {
+  --pg-field-fill: var(--bg-soft, #ffffff);
+  --pg-field-ink: var(--text, #0f172a);
+  --pg-field-muted: var(--text-soft, #475569);
+  --pg-field-scheme: light;
+}
+[data-theme="dark"] { --pg-field-scheme: dark; }
+/* Keep existing component layout, borders, icons and validation styles. */
+:where(input:not([type="hidden"]), textarea, select) {
+  color-scheme: var(--pg-field-scheme);
+  font-family: inherit;
+  accent-color: var(--purple, #7c3aed);
+  min-inline-size: 0;
+}
+:where(input:not([type]), input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="datetime-local"], [type="time"], [type="month"], [type="week"]), textarea, select) {
+  color: var(--pg-field-ink);
+  background-color: var(--pg-field-fill);
+}
+:where(input, textarea)::placeholder {
+  color: var(--pg-field-muted);
+  opacity: .85;
+}
+:where(select) option, :where(select) optgroup {
+  color: var(--pg-field-ink);
+  background-color: var(--pg-field-fill);
+}
+/* Chrome/Edge paint an internal autofill background which background-color
+   alone cannot override. An inset shadow masks it without delaying autofill. */
+html input:-webkit-autofill,
+html input:-webkit-autofill:hover,
+html input:-webkit-autofill:focus,
+html input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--pg-field-ink) !important;
+  caret-color: var(--pg-field-ink) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--pg-field-fill) inset !important;
+  box-shadow: 0 0 0 1000px var(--pg-field-fill) inset !important;
+  background-clip: padding-box;
+}
+/* Standard selector is separate so unsupported selectors do not invalidate
+   the WebKit rule. Do not apply the fill to checkbox/range/file controls. */
+html input:autofill,
+html input:autofill:hover,
+html input:autofill:focus,
+html textarea:autofill,
+html select:autofill {
+  -webkit-text-fill-color: var(--pg-field-ink) !important;
+  color: var(--pg-field-ink) !important;
+  caret-color: var(--pg-field-ink) !important;
+  box-shadow: 0 0 0 1000px var(--pg-field-fill) inset !important;
+  background-clip: padding-box;
+}
+/* The inset fill must not remove the visible keyboard focus indication. */
+html input:-webkit-autofill:focus-visible {
+  outline: 2px solid var(--purple, #7c3aed);
+  outline-offset: 2px;
+}
+html :is(input, textarea, select):autofill:focus-visible {
+  outline: 2px solid var(--purple, #7c3aed);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  html input:-webkit-autofill {
+    -webkit-text-fill-color: FieldText !important;
+    caret-color: FieldText !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+  }
+  html :is(input, textarea, select):autofill {
+    color: FieldText !important;
+    -webkit-text-fill-color: FieldText !important;
+    box-shadow: none !important;
+  }
+}

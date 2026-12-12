@@ -1,4 +1,5 @@
-
+import { OAuth2Client } from "google-auth-library";
+import { registrationAvailable } from "../services/platformPolicy.js";
 import {
   Router,
   type Request,
@@ -116,6 +117,7 @@ verificationEmailSent,
         id: user._id.toString(),
         name: user.name,
         email: user.email,
+        role: user.role === "admin" ? "admin" : "user",
       },
     });
   } catch (error) {
@@ -196,6 +198,7 @@ if (!user.emailVerifiedAt) {
       id: user._id.toString(),
       name: user.name,
       email: user.email,
+      role: user.role === "admin" ? "admin" : "user",
     },
   });
 }));
@@ -232,6 +235,7 @@ router.get("/me", handle(async (req, res) => {
       id: user._id.toString(),
       name: user.name,
       email: user.email,
+      role: user.role === "admin" ? "admin" : "user",
     },
   });
 }));
@@ -317,6 +321,7 @@ router.patch("/profile", limiter, handle(async (req, res) => {
       id: updated._id.toString(),
       name: updated.name,
       email: updated.email,
+      role: updated.role === "admin" ? "admin" : "user",
     },
   });
 }));
@@ -405,6 +410,85 @@ router.post("/change-password", limiter, handle(async (req, res) => {
   res.json({
     message: "Password changed successfully. Please sign in again.",
   });
+}));
+
+// Google Identity Services: verified ID token and browser-bound nonce.
+const googleClientId = process.env.GOOGLE_CLIENT_ID || "543250638367-9f6t47hqqcnd0utt6p3ptqfkr4e9frj8.apps.googleusercontent.com";
+const googleVerifier = new OAuth2Client(googleClientId);
+const googleNonceCookie = "pg_google_nonce";
+const googleNonceOptions = () => ({ ...cookieOptions(), path: "/api/auth/google" });
+const googleLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false});
+
+router.get("/google/config", googleLimiter, handle(async (_req, res) => {
+  const nonce = generateToken();
+  res.cookie(googleNonceCookie, hashToken(nonce), {...googleNonceOptions(), maxAge: 10 * 60 * 1000});
+  res.json({clientId: googleClientId, nonce});
+}));
+
+router.post("/google", limiter, handle(async (req, res) => {
+  const origin = req.get("origin");
+  if (!origin || !process.env.APP_URL || origin !== new URL(process.env.APP_URL).origin || !req.is("application/json")) {
+    res.status(403).json({error: "Invalid origin"}); return;
+  }
+  const credential = req.body?.credential;
+  const expected = req.cookies?.[googleNonceCookie];
+  res.clearCookie(googleNonceCookie, googleNonceOptions());
+  if (typeof credential !== "string" || credential.length > 12000 || typeof expected !== "string" || !/^[a-f0-9]{64}$/.test(expected)) {
+    res.status(400).json({code:"GOOGLE_RETRY",error:"Please try Google sign-in again."}); return;
+  }
+  let claims: import("google-auth-library").TokenPayload | undefined;
+  try {
+    claims = (await googleVerifier.verifyIdToken({idToken: credential, audience: googleClientId})).getPayload();
+  } catch {
+    res.status(401).json({code:"GOOGLE_INVALID",error:"Google identity could not be verified."}); return;
+  }
+  const nonce = (claims as (typeof claims & {nonce?: unknown}))?.nonce;
+  const email = claims?.email?.trim().toLowerCase();
+  const subject = claims?.sub;
+  if (!claims || claims.email_verified !== true || typeof nonce !== "string" || hashToken(nonce) !== expected || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || subject.length > 255) {
+    res.status(401).json({code:"GOOGLE_INVALID",error:"Google identity could not be verified."}); return;
+  }
+  // For third-party addresses Google may no longer control the mailbox.
+  const gmail = email.endsWith("@gmail.com");
+  if (!gmail && !claims.hd) {
+    res.status(403).json({code:"GOOGLE_EMAIL_UNSUPPORTED",error:"Use email and password for this address."}); return;
+  }
+  const db = await connectDB();
+  await User.init(); await Session.init();
+  let user = await User.findOne({googleSubject: subject});
+  if (!user) {
+    const existing = await User.findOne({email});
+    if (existing) {
+      // Only Google-authoritative Gmail addresses with a verified, ordinary account may auto-link.
+      if (!gmail || existing.role !== "user" || existing.suspendedAt || !existing.emailVerifiedAt || existing.googleSubject) {
+        res.status(409).json({code:"GOOGLE_USE_PASSWORD",error:"Sign in with your existing email and password."}); return;
+      }
+      try {
+        user = await User.findOneAndUpdate({_id:existing._id,email,role:"user",suspendedAt:null,emailVerifiedAt:{$ne:null},googleSubject:{$exists:false}},{$set:{googleSubject:subject}},{new:true,runValidators:true});
+      } catch (error) { if ((error as {code?:number}).code !== 11000) throw error; }
+    } else {
+      if (!(await registrationAvailable())) {res.status(503).json({code:"REGISTRATION_DISABLED",error:"Registration temporarily unavailable."});return;}
+      try {
+        user = await User.create({name: (claims.name || email.split("@")[0]).trim().slice(0,100) || "Google user", email, passwordHash:await hashPassword(generateToken()), googleSubject:subject, emailVerifiedAt:new Date(), role:"user"});
+      } catch (error) {if ((error as {code?:number}).code !== 11000) throw error;}
+    }
+  }
+  if (!user || user.email !== email || user.role !== "user" || user.suspendedAt || !user.emailVerifiedAt) {
+    res.status(403).json({code:"GOOGLE_USE_PASSWORD",error:"Sign in with your existing email and password."});return;
+  }
+  const token = generateToken();
+  const duration = 24 * 60 * 60 * 1000;
+  const id = user._id;
+  // Write to the user within the session transaction to serialize with admin role changes.
+  const signedIn = await db.connection.transaction(async (session) => {
+    const active = await User.findOneAndUpdate({_id:id,email,googleSubject:subject,role:"user",suspendedAt:null,emailVerifiedAt:{$ne:null}},{$set:{googleLastLoginAt:new Date()}},{new:true,session});
+    if (!active) return null;
+    await Session.create([{userId:active._id,tokenHash:hashToken(token),expiresAt:new Date(Date.now()+duration)}],{session});
+    return {id:active._id.toString(),name:active.name,email:active.email,role:"user"};
+  });
+  if (!signedIn) {res.status(403).json({code:"GOOGLE_USE_PASSWORD",error:"Sign in with your existing email and password."});return;}
+  res.cookie(COOKIE_NAME,token,cookieOptions());
+  res.json({message:"Login successful.",user:signedIn});
 }));
 
 router.use(accountRecoveryRoutes);

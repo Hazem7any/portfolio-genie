@@ -100,7 +100,7 @@ export default function Features() {
     templatesDesc: "Choose a visual direction and explore distinct portfolio themes",
     selected: "Selected theme",
     export: "A standalone site you can share",
-    exportDesc: "Export your portfolio as an HTML page ready to view or publish",
+    exportDesc: "Export your portfolio as an HTML page ready to view or share",
     ready: "Ready to export",
     file: "portfolio.html",
     complete: "File prepared successfully",

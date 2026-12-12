@@ -12,13 +12,13 @@ export function getAiErrorMessage(error: unknown, lang: Lang): string {
   const ar = lang === "ar";
   const reason = error instanceof AiServiceError ? error.reason : "provider";
   if (reason === "offline") return ar ? "تعذر الاتصال بخدمة الذكاء الاصطناعي تحقق من اتصال الإنترنت أو حالة خدمة الموقع" : "Cannot reach the AI service. Check your connection or the site API status.";
-  if (reason === "unconfigured") return ar ? "خدمة الذكاء الاصطناعي غير مفعلة أضف مفتاح GEMINI_API_KEY إلى بيئة الخادم" : "AI is not configured. Set GEMINI_API_KEY in the server environment.";
+  if (reason === "unconfigured") return ar ? "خدمة الذكاء الاصطناعي غير متاحة حاليا" : "AI is currently unavailable.";
   if (reason === "rate_limit") return ar ? "تم الوصول إلى حد الاستخدام المتاح لخدمة الذكاء الاصطناعي يرجى المحاولة لاحقا" : "The AI provider rate limit has been reached Please try again later";
-  if (reason === "auth") return ar ? "تعذر التحقق من مفتاح Gemini يرجى مراجعة إعدادات الخادم" : "Gemini API key is invalid or this project has no access";
-  if (reason === "model") return ar ? "نموذج Gemini غير متاح لحسابك اختر نموذجا متاحا من Google AI Studio" : "This Gemini model is unavailable for your account Select an accessible model in AI Studio";
-  if (reason === "format") return ar ? "لم نستطع قراءة تنسيق المحتوى من رد Gemini حاولي مرة أخرى" : "Gemini returned content in an unexpected format. Please try again.";
+  if (reason === "auth") return ar ? "خدمة الذكاء الاصطناعي غير متاحة الآن" : "AI is temporarily unavailable.";
+  if (reason === "model") return ar ? "خدمة الذكاء الاصطناعي غير متاحة الآن" : "This Gemini model is unavailable for your account Select an accessible model in AI Studio";
+  if (reason === "format") return ar ? "تعذر قراءة الاقتراح حاول مرة أخرى" : "Unable to read the suggestion. Please try again.";
   if (reason === "invalid") return ar ? "تعذر قراءة الرد الوارد من خدمة الذكاء الاصطناعي" : "The AI service returned an invalid response.";
-  return ar ? "تعذر توليد المحتوى تحقق من مفتاح الخدمة وسجلات الخادم وحاول مجددا" : "AI generation failed. Check the server logs and provider credentials, then try again.";
+  return ar ? "تعذر إنشاء الاقتراح حاول مرة أخرى" : "Unable to create a suggestion. Try again.";
 }
 
 async function post(url: string, body: object): Promise<string> {

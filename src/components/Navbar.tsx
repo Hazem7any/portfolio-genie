@@ -100,7 +100,13 @@ const ar = lang === "ar";
           </button>
           {!loading && (
   <Link
-    to={user ? "/account" : "/login"}
+    to={
+  user
+    ? user.role === "admin"
+      ? "/admin"
+      : "/dashboard"
+    : "/login"
+}
     className={`tool tool-round pg-account-tool ${
       user ? "pg-account-active" : ""
     }`}

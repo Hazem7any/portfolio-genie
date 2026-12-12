@@ -1,3 +1,6 @@
+import {registerBuilderAssistant} from "./builderAssistant.js";
+import { registerCareerTools } from "./careerTools.js";
+import { registerPortfolioReview } from "./portfolioReview.js";
 import { Router, Request, Response } from "express";
 import { askModel } from "../llm.js";
 import { parseSuggestedSkills } from "../parseSkills.js";
@@ -170,5 +173,11 @@ router.post("/skills", async (req: Request, res: Response) => {
   }
 });
 
+registerPortfolioReview(router);
+
+registerCareerTools(router);
+
+
+registerBuilderAssistant(router);
 export default router;
 

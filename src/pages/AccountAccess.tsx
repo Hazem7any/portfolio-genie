@@ -1,3 +1,4 @@
+import GoogleSignIn from "../components/GoogleSignIn";
 
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -243,7 +244,7 @@ export default function AccountAccess({ mode }: { mode: Mode }) {
 
   return (
     <main className="pg-auth-page">
-      <section className="pg-auth-card card">
+      <section className={mode === "register" ? "pg-auth-card card pg-auth-register-card" : "pg-auth-card card"}>
         <div className="pg-auth-heading">
           <span className="pg-auth-mark">
             <Icon
@@ -256,6 +257,7 @@ export default function AccountAccess({ mode }: { mode: Mode }) {
           <p>{descriptions[mode]}</p>
         </div>
 
+        {!done && mode === "register" && <GoogleSignIn disabled={busy} onBusy={setBusy} />}
         {!done && (
           <form className="pg-auth-form" onSubmit={submit}>
 

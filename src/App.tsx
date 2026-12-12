@@ -1,8 +1,10 @@
+import GlobalAssistantProvider from "./components/GlobalAssistant";
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SplashScreen from "./components/SplashScreen";
+const PlatformAnnouncement = lazy(() => import("./components/PlatformAnnouncement"));
 const Home = lazy(() => import("./pages/Home"));
 const Builder = lazy(() => import("./pages/Builder"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -11,7 +13,11 @@ const AccountAccess = lazy(() => import("./pages/AccountAccess"));
 const AccountSettings = lazy(
   () => import("./pages/AccountSettings")
 );
-export default function App() {
+const AdminDashboard = lazy(
+  () => import("./pages/AdminDashboard")
+);
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+function AppContent() {
   const [showSplash, setShowSplash] = useState(() => {
     // Only show the entrance once per browser tab; repeated visits can render immediately.
     if (window.location.pathname !== "/" || window.location.hash) return false;
@@ -47,6 +53,7 @@ export default function App() {
     <>
       {contentReady && <>
       <Navbar />
+      <Suspense fallback={null}><PlatformAnnouncement /></Suspense>
       <Suspense fallback={<main className="pg-route-fallback" role="status" aria-live="polite" style={{ minHeight: "65vh", display: "grid", placeItems: "center", textAlign: "center", padding: "32px" }}><span>Loading your portfolio experience…</span></main>}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -72,6 +79,9 @@ export default function App() {
   element={<AccountAccess key="verify" mode="verify" />}
 />
 <Route path="/account" element={<AccountSettings />} />
+<Route path="/dashboard" element={<Dashboard />} />
+<Route path="/admin" element={<AdminDashboard />} />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
@@ -81,3 +91,5 @@ export default function App() {
     </>
   );
 }
+
+export default function App(){return <GlobalAssistantProvider><AppContent/></GlobalAssistantProvider>;}

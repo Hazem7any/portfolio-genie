@@ -1,0 +1,8 @@
+.pg-google-auth{display:grid;gap:12px;margin-block:0 20px;min-width:0;text-align:center}
+.pg-google-host{width:100%;min-width:0;display:flex;justify-content:center;min-height:0;overflow:hidden}
+.pg-google-host>div{max-width:100%}
+.pg-google-auth p{font-size:.82rem;margin:0;line-height:1.5}
+.pg-google-message{display:grid;justify-items:center;gap:8px}
+.pg-google-message button{width:auto;padding:7px 14px;font-size:.8rem}
+.pg-google-divider{display:flex;align-items:center;gap:12px;font-size:.8rem;opacity:.75}
+.pg-google-divider:before,.pg-google-divider:after{content:"";flex:1;border-top:1px solid currentColor;opacity:.23}

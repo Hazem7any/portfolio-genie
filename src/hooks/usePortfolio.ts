@@ -9,7 +9,7 @@ function newProject(): Project {
   return { id: `${Date.now()}-${counter}`, title: "", description: "", tech: "", link: "" };
 }
 
-function emptyData(): PortfolioData {
+export function emptyData(): PortfolioData {
   return {
     profile: { name: "", title: "", email: "", github: "", skills: "" },
     projects: [newProject()],
@@ -30,12 +30,13 @@ function load(): PortfolioData {
   return emptyData();
 }
 
-export function usePortfolio() {
-  const [data, setData] = useState<PortfolioData>(load);
-  const [draftReady, setDraftReady] = useState(false);
+export function usePortfolio(initialData?: PortfolioData) {
+  const [data, setData] = useState<PortfolioData>(() => initialData ?? load());
+  const [draftReady, setDraftReady] = useState(Boolean(initialData));
   const [saveError, setSaveError] = useState(false);
 
   useEffect(() => {
+    if (initialData) return; // cloud drafts must never load the guest draft
     if (!("indexedDB" in window)) {setDraftReady(true);return;}
     const request = indexedDB.open("PortfolioGenieDrafts", 1);
     request.onupgradeneeded = () => {if (!request.result.objectStoreNames.contains("drafts")) request.result.createObjectStore("drafts");};
@@ -54,7 +55,7 @@ export function usePortfolio() {
   }, []);
 
   useEffect(() => {
-    if (!draftReady) return;
+    if (initialData || !draftReady) return; // guest persistence only
     const mediaSize = (data.profile.avatar?.length || 0) + (data.profile.cvUrl?.length || 0) + data.projects.reduce((size, project)=>size+(project.image?.length || 0)+(project.images?.length || 0),0);
     const serialized = mediaSize < 1400000 ? JSON.stringify(data) : "";
     // Local storage is a fallback for small drafts and migration from earlier versions.
@@ -123,5 +124,5 @@ export function usePortfolio() {
   };
   const setTheme = (theme: ThemeName) => setData((old) => ({ ...old, theme }));
 
-  return { data, saveError, setProfile, addProject, importRepository, updateProject, removeProject, setAbout, setExperience, addExperience, updateExperience, removeExperience, setTheme };
+  return { data, draftReady, saveError, setProfile, addProject, importRepository, updateProject, removeProject, setAbout, setExperience, addExperience, updateExperience, removeExperience, setTheme };
 }

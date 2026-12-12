@@ -3,6 +3,7 @@ export interface AccountUser {
   id: string;
   name: string;
   email: string;
+  role?: "user" | "admin";
 }
 
 export interface AuthResponse {

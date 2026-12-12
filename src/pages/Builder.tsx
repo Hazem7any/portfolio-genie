@@ -1,3 +1,12 @@
+import { usePlatformTemplates } from "../hooks/usePlatformTemplates";
+import {useBuilderFeatures} from "../hooks/useBuilderFeatures";
+import BuilderAssistant from "../components/builder/BuilderAssistant";
+import "./BuilderExperience.css";
+import AiCareerTools from "../components/builder/AiCareerTools";
+import AiPortfolioReview from "../components/builder/AiPortfolioReview";
+import { useAuth } from "../context/AuthContext";
+import CloudGate from "../components/builder/CloudGate";
+import CloudSave, { type CloudStart } from "../components/builder/CloudSave";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLang } from "../context/LangContext";
@@ -16,23 +25,34 @@ import { themeNames } from "../data/themes";
 type Errors = Record<string, string>;
 
 export default function Builder() {
+  const [params] = useSearchParams();
+  const { user } = useAuth();
+  const cloudId = params.get("cloud");
+  if (cloudId) return <CloudGate key={`${user?.id || "guest"}:${cloudId}`} id={cloudId}>{start => <BuilderEditor key={`${user?.id}:${cloudId}`} cloudStart={start} />}</CloudGate>;
+  return <BuilderEditor key="local" />;
+}
+
+function BuilderEditor({ cloudStart }: { cloudStart?: CloudStart }) {
   const { t, lang } = useLang();
-  const portfolio = usePortfolio();
+  const { user: editorUser } = useAuth();
+  const portfolio = usePortfolio(cloudStart?.record.data);
   const { data } = portfolio;
+  const enabled=useBuilderFeatures();
+  const {available:availableTemplates,ready:templatesReady}=usePlatformTemplates();
   const b = t.builder;
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTheme = searchParams.get("theme");
   const appliedTheme = useRef<string | null>(null);
   const validTheme: ThemeName | null =
-    requestedTheme && themeNames.includes(requestedTheme as ThemeName)
+    requestedTheme && themeNames.includes(requestedTheme as ThemeName) && availableTemplates.includes(requestedTheme as ThemeName)
       ? requestedTheme as ThemeName
       : null;
 
   useEffect(() => {
-    if (!validTheme || appliedTheme.current === validTheme) return;
+    if (!templatesReady || !portfolio.draftReady || !validTheme || appliedTheme.current === validTheme) return;
     appliedTheme.current = validTheme;
     portfolio.setTheme(validTheme);
-  }, [validTheme, portfolio.setTheme]);
+  }, [validTheme, portfolio.setTheme, portfolio.draftReady, templatesReady]);
 
   const [step, setStep] = useState(() => validTheme ? 1 : 0);
   const [errors, setErrors] = useState<Errors>({});
@@ -90,7 +110,7 @@ export default function Builder() {
   };
 
   return (
-    <main className="builder">
+    <main className="builder" data-ai-hero={enabled("hero")?"on":"off"} data-ai-skills={enabled("skills")?"on":"off"} data-ai-description={enabled("description")?"on":"off"} data-ai-about={enabled("about")?"on":"off"}>
       <div className="container">
         <div className="builder-head">
           <h1>{b.title}</h1>
@@ -148,7 +168,7 @@ export default function Builder() {
                 else if (group) goPreviewTo(group.dataset.previewSection || sectionForStep(step), true);
               }}>
               {step === 0 && (
-                <ThemeStep current={data.theme} labels={b.theme} names={t.themes.items} onChange={portfolio.setTheme} />
+                <ThemeStep current={data.theme} labels={b.theme} names={t.themes.items} onChange={portfolio.setTheme} available={availableTemplates} ready={templatesReady} />
               )}
               {step === 1 && (
                 <ProfileStep profile={data.profile} projects={data.projects} labels={b.profile} errors={errors} onChange={portfolio.setProfile} onSkillsEdit={() => goPreviewTo("pv-skills")} />
@@ -194,6 +214,10 @@ export default function Builder() {
               )}
             </div>
 
+            <div className="pg-stage-tools" hidden={step!==4}>
+              {enabled("analyzer") && <AiPortfolioReview key={`review-${editorUser?.id||"guest"}`} data={data} ready={portfolio.draftReady} onImprove={target=>{goTo(target === "projects" ? 2 : target === "about" || target === "experience" ? 3 : 1);setView("edit");requestAnimationFrame(()=>{const stepper=document.querySelector<HTMLElement>(".builder .stepper");stepper?.scrollIntoView({block:"start",behavior:"auto"});stepper?.querySelector<HTMLElement>("li.now button")?.focus({preventScroll:true});});}} />}
+              {enabled("jobmatch") && <AiCareerTools key="job-match" data={data} ready={portfolio.draftReady} />}
+            </div>
             <div className="step-buttons">
               {step > 0 && (
                 <button type="button" className="btn btn-line" onClick={goBack}>
@@ -215,11 +239,13 @@ export default function Builder() {
                 </button>
               )}
             </div>
+            <div className="pg-save-stage" hidden={step!==4}><CloudSave key={`cloud-${editorUser?.id||"guest"}`} data={data} ready={portfolio.draftReady} start={cloudStart} /></div>
           </section>
 
           <PreviewStudio data={data} labels={b.preview} lang={lang} focusSection={previewFocus.section} focusNonce={previewFocus.nonce} onDownload={() => downloadPortfolio(data, b.preview, lang)} />
         </div>
       </div>
+      <BuilderAssistant data={data} step={step}/>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import GoogleSignIn from "../components/GoogleSignIn";
 
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -47,7 +48,12 @@ if (!result.user) {
 
 setUser(result.user);
 
-      navigate("/builder", { replace: true });
+      navigate(
+  result.user.role === "admin"
+    ? "/admin"
+    : "/dashboard",
+  { replace: true }
+);
     } catch (err) {
       if (
         err instanceof AuthError &&
@@ -124,6 +130,7 @@ setUser(result.user);
           </p>
         </div>
 
+        <GoogleSignIn disabled={busy} onBusy={setBusy} />
         <form className="pg-auth-form" onSubmit={submit}>
           <label className="pg-auth-field">
             <span>

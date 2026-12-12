@@ -20,6 +20,15 @@ const userSchema = new mongoose.Schema(
       required: true,
       select: false,
     },
+    googleSubject: { type: String, unique: true, sparse: true },
+    googleLastLoginAt: { type: Date },
+    suspendedAt: { type: Date, default: null },
+    role: {
+  type: String,
+  enum: ["user", "admin"],
+  default: "user",
+  required: true,
+},
     emailVerifiedAt: {
   type: Date,
   default: null,
