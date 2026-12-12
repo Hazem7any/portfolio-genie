@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from "express";
 import aiRoutes from "./routes/ai.js";
+import { connectDB } from "./db.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -15,6 +16,21 @@ app.use((_req, res, next) => {
 });
 app.use(express.json({ limit: "20kb" }));
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.get("/api/db/health", async (_req, res) => {
+  try {
+    const db = await connectDB();
+    await db.connection.db!.command({ ping: 1 });
+
+    res.json({
+      status: "connected",
+      database: db.connection.name,
+    });
+  } catch {
+    res.status(503).json({
+      status: "disconnected",
+    });
+  }
+});
 app.use("/api/ai", aiRoutes);
 app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 const onError: ErrorRequestHandler = (err, _req, res, _next) => {
