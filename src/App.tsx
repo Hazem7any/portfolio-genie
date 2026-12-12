@@ -6,7 +6,11 @@ import SplashScreen from "./components/SplashScreen";
 const Home = lazy(() => import("./pages/Home"));
 const Builder = lazy(() => import("./pages/Builder"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-
+const Login = lazy(() => import("./pages/Login"));
+const AccountAccess = lazy(() => import("./pages/AccountAccess"));
+const AccountSettings = lazy(
+  () => import("./pages/AccountSettings")
+);
 export default function App() {
   const [showSplash, setShowSplash] = useState(() => {
     // Only show the entrance once per browser tab; repeated visits can render immediately.
@@ -47,6 +51,27 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/builder" element={<Builder />} />
+        <Route path="/login" element={<Login />} />
+        <Route
+  path="/register"
+  element={<AccountAccess key="register" mode="register" />}
+/>
+
+<Route
+  path="/forgot-password"
+  element={<AccountAccess key="forgot" mode="forgot" />}
+/>
+
+<Route
+  path="/reset-password"
+  element={<AccountAccess key="reset" mode="reset" />}
+/>
+
+<Route
+  path="/verify-email"
+  element={<AccountAccess key="verify" mode="verify" />}
+/>
+<Route path="/account" element={<AccountSettings />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

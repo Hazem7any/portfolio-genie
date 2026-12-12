@@ -4,9 +4,12 @@ import { useLang } from "../context/LangContext";
 import { useTheme } from "../context/ThemeContext";
 import Icon from "./Icon";
 import "./Navbar.css";
+import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
-  const { t, toggleLang } = useLang();
+  const { t, lang, toggleLang } = useLang();
+const { user, loading } = useAuth();
+const ar = lang === "ar";
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -95,6 +98,26 @@ export default function Navbar() {
           >
             <Icon name={theme === "dark" ? "sun" : "moon"} size={18} />
           </button>
+          {!loading && (
+  <Link
+    to={user ? "/account" : "/login"}
+    className={`tool tool-round pg-account-tool ${
+      user ? "pg-account-active" : ""
+    }`}
+    title={user
+      ? user.name
+      : ar ? "تسجيل الدخول" : "Sign in"}
+    aria-label={user
+      ? ar ? "حسابي" : "My account"
+      : ar ? "تسجيل الدخول" : "Sign in"}
+  >
+    {user ? (
+      <strong>{Array.from(user.name.trim())[0]?.toUpperCase() || "U"}</strong>
+    ) : (
+      <Icon name="user" size={19} />
+    )}
+  </Link>
+)}
           <Link to="/builder" className="btn btn-main nav-cta">
             <span>{t.nav.builder}</span>
           </Link>

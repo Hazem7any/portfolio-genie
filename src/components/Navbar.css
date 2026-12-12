@@ -312,3 +312,46 @@
 }
 .nav .nav-mobile > a:not(.btn):hover::after,
 .nav .nav-mobile > a.nav-link--active:not(.btn)::after {transform:scaleX(1)}
+
+.nav .pg-account-tool {
+  flex-shrink: 0;
+}
+
+.nav .pg-account-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(
+    135deg,
+    var(--blue-light),
+    var(--purple)
+  );
+  box-shadow: 0 5px 16px var(--glow-one);
+}
+
+.nav .pg-account-active strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.nav .pg-account-active:hover {
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue-light)
+  );
+}
+
+@media (min-width: 961px) and (max-width: 1200px) {
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding-inline: 8px;
+  }
+}
