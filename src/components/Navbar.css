@@ -355,3 +355,67 @@
     padding-inline: 8px;
   }
 }
+
+/* PG mobile navbar fit — scoped */
+@media (max-width: 960px) {
+  .nav .nav-inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(10px, 3vw, 24px);
+    gap: 8px;
+    min-width: 0;
+  }
+  .nav .nav-inner > .logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .nav .logo-mark { flex-shrink: 0; }
+  .nav .nav-tools {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 6px;
+  }
+  .nav .nav-tools > .tool,
+  .nav .nav-tools > .nav-burger { flex-shrink: 0; }
+  .nav .nav-tools > .nav-cta { display: none; }
+  .nav .nav-tools > .nav-burger { display: inline-flex; }
+  .nav .nav-mobile { box-sizing: border-box; width: 100%; max-width: 100%; }
+  .nav.nav-open .nav-mobile {
+    max-height: 440px;
+    max-height: min(440px, calc(100dvh - var(--nav-height)));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .nav .nav-mobile > a { flex-shrink: 0; }
+}
+@media (max-width: 520px) {
+  .nav .nav-inner > .logo { font-size: clamp(13px, 4vw, 17px); gap: 6px; }
+  .nav .logo-mark { width: 28px; height: 28px; border-radius: 8px; }
+  .nav .nav-tools { gap: 4px; }
+  .nav .nav-tools > .tool,
+  .nav .nav-tools > .nav-burger {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .nav .nav-tools > button.tool:not(.tool-round) > span { display: none; }
+}
+@media (max-width: 350px) {
+  .nav .nav-inner { gap: 6px; padding-inline: 10px; }
+  .nav .nav-inner > .logo { font-size: 13px; gap: 5px; }
+  .nav .logo-mark { width: 26px; height: 26px; }
+  .nav .nav-tools > .tool,
+  .nav .nav-tools > .nav-burger { width: 34px; min-width: 34px; height: 36px; }
+}
+@media (max-width: 300px) {
+  .nav .nav-inner { padding-inline: 6px; gap: 4px; }
+  .nav .nav-inner > .logo { font-size: 12px; gap: 4px; }
+  .nav .logo-mark { width: 23px; height: 23px; }
+  .nav .nav-tools { gap: 3px; }
+  .nav .nav-tools > .tool,
+  .nav .nav-tools > .nav-burger { width: 30px; min-width: 30px; height: 34px; }
+}

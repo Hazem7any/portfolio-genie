@@ -1,3 +1,4 @@
+import {lazy as interviewLazy, Suspense as InterviewSuspense} from "react";
 import { usePlatformTemplates } from "../hooks/usePlatformTemplates";
 import {useBuilderFeatures} from "../hooks/useBuilderFeatures";
 import BuilderAssistant from "../components/builder/BuilderAssistant";
@@ -23,6 +24,8 @@ import { ThemeName } from "../types/portfolio";
 import { themeNames } from "../data/themes";
 
 type Errors = Record<string, string>;
+
+const AiInterview = interviewLazy(() => import("../components/builder/AiInterview"));
 
 export default function Builder() {
   const [params] = useSearchParams();
@@ -218,6 +221,7 @@ function BuilderEditor({ cloudStart }: { cloudStart?: CloudStart }) {
               {enabled("analyzer") && <AiPortfolioReview key={`review-${editorUser?.id||"guest"}`} data={data} ready={portfolio.draftReady} onImprove={target=>{goTo(target === "projects" ? 2 : target === "about" || target === "experience" ? 3 : 1);setView("edit");requestAnimationFrame(()=>{const stepper=document.querySelector<HTMLElement>(".builder .stepper");stepper?.scrollIntoView({block:"start",behavior:"auto"});stepper?.querySelector<HTMLElement>("li.now button")?.focus({preventScroll:true});});}} />}
               {enabled("jobmatch") && <AiCareerTools key="job-match" data={data} ready={portfolio.draftReady} />}
             </div>
+            {step===4 && enabled("interview") && <InterviewSuspense fallback={null}><AiInterview key={lang} data={data} ready={portfolio.draftReady} /></InterviewSuspense>}
             <div className="step-buttons">
               {step > 0 && (
                 <button type="button" className="btn btn-line" onClick={goBack}>

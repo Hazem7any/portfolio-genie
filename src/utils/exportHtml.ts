@@ -242,6 +242,9 @@ export function downloadPortfolio(data: PortfolioData, labels: Text["builder"]["
   link.download = "portfolio.html";
   document.body.appendChild(link);
   link.click();
+  // Record the initiated export only; preview rendering and other exports do not count.
+  // The browser cannot tell whether the user later cancels or saves the file.
+  void fetch('/api/metrics/download', {method:'POST',credentials:'omit',keepalive:true,cache:'no-store'}).catch(()=>{});
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }

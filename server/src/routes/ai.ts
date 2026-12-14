@@ -1,3 +1,4 @@
+import {registerInterview} from "./interview.js";
 import {registerBuilderAssistant} from "./builderAssistant.js";
 import { registerCareerTools } from "./careerTools.js";
 import { registerPortfolioReview } from "./portfolioReview.js";
@@ -179,5 +180,6 @@ registerCareerTools(router);
 
 
 registerBuilderAssistant(router);
+registerInterview(router);
 export default router;
 

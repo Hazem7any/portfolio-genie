@@ -31,16 +31,12 @@ router.get("/overview", async (_req, res, next) => {
 
     const [
       totalUsers,
-      verifiedUsers,
       admins,
       totalPortfolios,
       activeSessions,
       newUsers,
     ] = await Promise.all([
       User.countDocuments(),
-      User.countDocuments({
-        emailVerifiedAt: { $type: "date" },
-      }),
       User.countDocuments({
         role: "admin",
       }),
@@ -60,8 +56,6 @@ router.get("/overview", async (_req, res, next) => {
     res.json({
       stats: {
         totalUsers,
-        verifiedUsers,
-        unverifiedUsers: totalUsers - verifiedUsers,
         admins,
         totalPortfolios,
         activeSessions,

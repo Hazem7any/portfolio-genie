@@ -1,10 +1,11 @@
+import {useLocation} from "react-router-dom";
 import GlobalAssistantProvider from "./components/GlobalAssistant";
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SplashScreen from "./components/SplashScreen";
-const PlatformAnnouncement = lazy(() => import("./components/PlatformAnnouncement"));
+const MaintenanceNotice = lazy(() => import("./components/MaintenanceNotice"));
 const Home = lazy(() => import("./pages/Home"));
 const Builder = lazy(() => import("./pages/Builder"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -18,6 +19,8 @@ const AdminDashboard = lazy(
 );
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 function AppContent() {
+  const {pathname:neonPath}=useLocation();
+  const neonAdmin=/^\/admin\/?$/i.test(neonPath);
   const [showSplash, setShowSplash] = useState(() => {
     // Only show the entrance once per browser tab; repeated visits can render immediately.
     if (window.location.pathname !== "/" || window.location.hash) return false;
@@ -52,8 +55,8 @@ function AppContent() {
   return (
     <>
       {contentReady && <>
-      <Navbar />
-      <Suspense fallback={null}><PlatformAnnouncement /></Suspense>
+      {!neonAdmin&&<Navbar />}
+      <Suspense fallback={null}><MaintenanceNotice /></Suspense>
       <Suspense fallback={<main className="pg-route-fallback" role="status" aria-live="polite" style={{ minHeight: "65vh", display: "grid", placeItems: "center", textAlign: "center", padding: "32px" }}><span>Loading your portfolio experience…</span></main>}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -85,7 +88,7 @@ function AppContent() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
-      <Footer />
+      {!neonAdmin&&<Footer />}
       </>}
       {showSplash && <SplashScreen onPrepare={prepareContent} onComplete={closeSplash} />}
     </>

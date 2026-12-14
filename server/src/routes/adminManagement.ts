@@ -1,3 +1,4 @@
+import analyticsRoutes from "./adminAnalytics.js";
 import { EmailEvent } from "../models/emailEvent.js";
 import { PortfolioVersion } from "../models/portfolioVersion.js";
 import { Router, type Request, type Response, type NextFunction } from 'express';
@@ -19,9 +20,9 @@ async function mutate(res:Response,action:string,target:string,detail:string,fn:
  await fn(s);await Audit.create([{actorId:res.locals.userId,action,target,detail}],{session:s});
  });res.json({message:'Saved successfully.'});}catch(e){if(e instanceof AdminError){res.status(e.status).json({error:e.message});return;}throw e;}}
 router.get('/accounts',wrap(async(req,res)=>{
- const p=page(req),q=search(req),filter:Record<string,any>={};if(q)filter.$or=[{name:{$regex:q,$options:'i'}},{email:{$regex:q,$options:'i'}}];if(req.query.role==='admin')filter.role='admin';if(req.query.role==='user')filter.role={$ne:'admin'};if(req.query.status==='verified')filter.emailVerifiedAt={$type:'date'};if(req.query.status==='unverified')filter.emailVerifiedAt=null;if(req.query.status==='suspended')filter.suspendedAt={$type:'date'};
+ const p=page(req),q=search(req),filter:Record<string,any>={};if(q)filter.$or=[{name:{$regex:q,$options:'i'}},{email:{$regex:q,$options:'i'}}];if(req.query.role==='admin')filter.role='admin';if(req.query.role==='user')filter.role={$ne:'admin'};if(req.query.status==='active')filter.suspendedAt=null;if(req.query.status==='suspended')filter.suspendedAt={$type:'date'};
  const [rows,total]=await Promise.all([User.find(filter).select('name email role emailVerifiedAt suspendedAt createdAt').sort({createdAt:-1,_id:-1}).skip((p-1)*20).limit(20).lean(),User.countDocuments(filter)]);
- res.json({rows:rows.map((u:any)=>({id:String(u._id),name:u.name,email:u.email,role:u.role==='admin'?'admin':'user',verified:!!u.emailVerifiedAt,suspended:!!u.suspendedAt,createdAt:u.createdAt})),total,pages:Math.max(1,Math.ceil(total/20))});
+ res.json({rows:rows.map((u:any)=>({id:String(u._id),name:u.name,email:u.email,role:u.role==='admin'?'admin':'user',canPromote:!!u.emailVerifiedAt&&!u.suspendedAt,suspended:!!u.suspendedAt,createdAt:u.createdAt})),total,pages:Math.max(1,Math.ceil(total/20))});
 }));
 const actionSchema=z.object({action:z.enum(['suspend','restore','revoke-sessions','promote','demote']),reason:z.string().trim().min(3).max(250)}).strict();
 router.post('/accounts/:id/action',wrap(async(req,res)=>{
@@ -35,7 +36,7 @@ router.post('/accounts/:id/action',wrap(async(req,res)=>{
  });
 }));
 router.get('/portfolio-list',wrap(async(req,res)=>{const p=page(req),q=search(req),filter:Record<string,any>={};if(q)filter.title={$regex:q,$options:'i'};const [rows,total]=await Promise.all([Portfolio.find(filter).select('title userId revision updatedAt').sort({updatedAt:-1,_id:-1}).skip((p-1)*20).limit(20).lean(),Portfolio.countDocuments(filter)]);res.json({rows:rows.map((x:any)=>({id:String(x._id),title:x.title,ownerId:String(x.userId),revision:x.revision,updatedAt:x.updatedAt})),total,pages:Math.max(1,Math.ceil(total/20))});}));
-const configSchema=z.object({maintenance:z.boolean(),templateOrder:z.array(z.enum(['aurora','midnight','minimal','sunset','ocean','forest','rose','golden'])).min(1).max(8).refine(v=>new Set(v).size===v.length),registration:z.boolean(),cloudWrites:z.boolean(),aiEnabled:z.boolean(),ai:z.object({hero:z.boolean(),about:z.boolean(),skills:z.boolean(),description:z.boolean(),analyzer:z.boolean(),comparison:z.boolean(),githubanalysis:z.boolean(),cvgenerator:z.boolean(),jobmatch:z.boolean(),assistant:z.boolean()}).strict(),guestDailyPerFeature:z.number().int().min(0).max(1000000),userDailyPerFeature:z.number().int().min(0).max(1000000),announcementAr:z.string().trim().max(300),announcementEn:z.string().trim().max(300)}).strict();
+const configSchema=z.object({maintenance:z.boolean(),templateOrder:z.array(z.enum(['aurora','midnight','minimal','sunset','ocean','forest','rose','golden'])).min(1).max(8).refine(v=>new Set(v).size===v.length),registration:z.boolean(),cloudWrites:z.boolean(),aiEnabled:z.boolean(),ai:z.object({hero:z.boolean(),about:z.boolean(),skills:z.boolean(),description:z.boolean(),analyzer:z.boolean(),comparison:z.boolean(),githubanalysis:z.boolean(),cvgenerator:z.boolean(),jobmatch:z.boolean(),assistant:z.boolean(),interview:z.boolean()}).strict(),guestDailyPerFeature:z.number().int().min(0).max(1000000),userDailyPerFeature:z.number().int().min(0).max(1000000)}).strict();
 router.get('/settings',wrap(async(_req,res)=>{res.json({config:await getConfig()});}));
 router.put('/settings',wrap(async(req,res)=>{const config=configSchema.safeParse(req.body);if(!config.success){res.status(400).json({error:'Invalid settings.'});return;}await mutate(res,'update-settings','platform','Platform settings updated',async s=>{await Control.updateOne({_id:'platform'},{$set:{config:config.data}},{session:s});});}));
 router.get('/audit',wrap(async(req,res)=>{const p=page(req);const [rows,total]=await Promise.all([Audit.find().select('actorId action target detail createdAt').sort({createdAt:-1,_id:-1}).skip((p-1)*20).limit(20).lean(),Audit.countDocuments()]);res.json({rows,total,pages:Math.max(1,Math.ceil(total/20))});}));
@@ -46,4 +47,5 @@ router.get('/emails',wrap(async(req,res)=>{
   const [rows,total]=await Promise.all([EmailEvent.find().select('purpose outcome createdAt').sort({createdAt:-1,_id:-1}).skip((p-1)*20).limit(20).lean(),EmailEvent.countDocuments()]);
   res.json({rows,total,pages:Math.max(1,Math.ceil(total/20))});
 }));
+router.use(analyticsRoutes);
 export default router;

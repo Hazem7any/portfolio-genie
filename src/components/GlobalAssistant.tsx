@@ -33,5 +33,6 @@ function GlobalAssistant({page}:{page:PageContext|null}){
 }
 export default function GlobalAssistantProvider({children}:{children:ReactNode}){
  const [page,setPage]=useState<PageContext|null>(null);
- return <Registration.Provider value={setPage}>{children}<GlobalAssistant page={page}/></Registration.Provider>;
+ const {pathname}=useLocation();
+ return <Registration.Provider value={setPage}>{children}{!/^\/admin\/?$/i.test(pathname)&&<GlobalAssistant page={page}/>} </Registration.Provider>;
 }
